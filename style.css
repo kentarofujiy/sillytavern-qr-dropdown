@@ -1,0 +1,81 @@
+/* QR Dropdown Extension Styles */
+
+#qr-dropdown-container {
+    outline: none;
+    margin: 0;
+    transition: var(--animation-duration-2x);
+    opacity: 0.85;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    order: 1;
+    position: relative;
+}
+
+#qr-dropdown-select {
+    background-color: var(--SmartThemeFormColor);
+    color: var(--SmartThemeBodyColor);
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: var(--animation-duration-2x);
+    width: 100%;
+    max-width: 400px;
+}
+
+#qr-dropdown-select:hover {
+    background-color: #4d4d4d;
+    border-color: var(--SmartThemeBlurTintColor);
+}
+
+#qr-dropdown-select:focus {
+    outline: none;
+    border-color: var(--SmartThemeBlurTintColor);
+    box-shadow: 0 0 5px rgba(81, 163, 81, 0.3);
+}
+
+#qr-dropdown-select option {
+    background-color: var(--SmartThemeFormColor);
+    color: var(--SmartThemeBodyColor);
+    padding: 5px;
+}
+
+#qr-dropdown-select option:disabled {
+    color: var(--grey70);
+    font-weight: bold;
+    background-color: var(--SmartThemeFormColor);
+}
+
+/* Hide the original QR bar when dropdown is active */
+#qr--bar.qr-dropdown-hidden {
+    display: none !important;
+}
+
+/* Mobile responsive */
+@media screen and (max-width: 600px) {
+    #qr-dropdown-select {
+        max-width: 100%;
+        font-size: 16px; /* Larger for touch targets */
+        padding: 8px 12px;
+    }
+    
+    #qr-dropdown-container {
+        padding: 5px;
+    }
+}
+
+/* Dark mode compatibility */
+@media (prefers-color-scheme: dark) {
+    #qr-dropdown-select option {
+        background-color: #2a2a2a;
+        color: #e0e0e0;
+    }
+    
+    #qr-dropdown-select option:disabled {
+        background-color: #2a2a2a;
+    }
+}
